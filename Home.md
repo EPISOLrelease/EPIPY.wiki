@@ -8,7 +8,15 @@ Welcome to the EPIPY wiki!
 > [!Tip] 
 > Please highlight any issues you may experience!! 😄 
 
-Epipy helps the user to setup and automatically modify input files then calls EPISOL to perform the calculation.
+Epipy helps the user to setup and automatically modify input files then calls the EPISOL kernel to perform the calculation. Episol solves the 3-dimensional reference interaction site model (3DRISM) equation.
+
+$$ h_v({\bf r}) = c_v({\bf r}) + \sum_{v'}\int \rho_{v'}^b c_{v'}({\bf r}')(h_{vv'}(r_{vv'})+s_{vv'}(r_{vv'}))d^3{\bf r}'$$
+
+Via applying the following closure relation in a sef-consistent manner.
+
+$$h_v({\bf r}) = e ^{-u_v({\bf r})/k_BT+h_v({\bf r})-c_v({\bf r})+B_v({\bf r})} - 1 $$
+
+Offering 22 available bridge functionals.
 Epipy also includes some helpful functions for post-processing, including extratcing compressed 3DRISM output and loading into an array. Epipy also includes basic selection commands to select the desired regions of your 3DRISM grid, for example, select 4 $\mathring{A}$ around the individual resdiue names in a protein of interest.
 ```python
 g_r = example.select_grid(f'guv around 4 resname {pick}')
