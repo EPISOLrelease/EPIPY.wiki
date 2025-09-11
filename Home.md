@@ -17,7 +17,25 @@ Via applying the following closure relation in a sef-consistent manner.
 $$h_v({\bf r}) = e ^{-u_v({\bf r})/k_BT+h_v({\bf r})-c_v({\bf r})+B_v({\bf r})} - 1 $$
 
 Offering 22 available bridge functionals.
-Epipy also includes some helpful functions for post-processing, including extratcing compressed 3DRISM output and loading into an array. Epipy also includes basic selection commands to select the desired regions of your 3DRISM grid, for example, select 4 $\mathring{A}$ around the individual resdiue names in a protein of interest.
+Epipy also includes some helpful functions for post-processing, including extratcing compressed 3DRISM output and loading into an array. Calculations require *ONLY* a topology , and structure file (ideally .gro). 
+```python
+from episol import epipy
+example = epipy("structure.gro","topology.top")
+```
+Setting grid-resolution, and number of SCF cycles follows:
+```python
+example.rism(step=1000,resolution=0.5)
+```
+and finally, calling the kernel to perform the cacluation
+```python
+example.kernel()
+```
+This writes the relevant grid-based data to a .ts4s file, and epipy will automatically extract our desired values given a selection command
+```python
+data = example.select_grid('guv')
+```
+---
+Epipy also includes basic selection commands to select the desired regions of your 3DRISM grid, for example, select 4 $\mathring{A}$ around the individual resdiue names in a protein of interest.
 ```python
 g_r = example.select_grid(f'guv around 4 resname {pick}')
 ```
